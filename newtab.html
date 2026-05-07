@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <!-- FIX 5: correct title -->
+    <title>New tab - DaSticky Note</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Kalam:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ══ TOP BAR ══ -->
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <span class="app-logo">📌</span>
+          <span class="app-name">DaSticky Note</span>
+        </div>
+
+        <!-- SEARCH CENTER — toggles between Google & Notes search -->
+        <div class="top-bar-center">
+          <!-- Google search (shown by default) -->
+          <form
+            class="search-form"
+            id="googleSearchForm"
+            action="https://www.google.com/search"
+            method="GET"
+            target="_blank"
+          >
+            <div class="search-bar" id="googleSearchBar">
+              <svg
+                class="search-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <circle
+                  cx="8.5"
+                  cy="8.5"
+                  r="5.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M13.5 13.5L17 17"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <input
+                type="text"
+                name="q"
+                class="search-input"
+                placeholder="Search Google…"
+                autocomplete="off"
+                spellcheck="false"
+                id="googleSearchInput"
+              />
+              <button
+                type="button"
+                class="search-mode-toggle"
+                id="switchToNotesSearch"
+                title="Search in notes"
+              >
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                  <rect
+                    x="1"
+                    y="2"
+                    width="10"
+                    height="12"
+                    rx="1.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M4 5h4M4 8h4M4 11h2"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="13"
+                    cy="13"
+                    r="2.5"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                  />
+                </svg>
+                Notes
+              </button>
+            </div>
+          </form>
+          <span class="search-hint" id="searchHint"
+            >Press Enter to search Google ↵</span
+          >
+
+          <!-- Notes search (hidden by default, replaces google bar) -->
+          <div class="search-bar notes-search-bar hidden" id="notesSearchBar">
+            <svg
+              class="search-icon notes-search-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
+              <rect
+                x="1"
+                y="2"
+                width="10"
+                height="12"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M4 5h4M4 8h4M4 11h2"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="13"
+                cy="13"
+                r="2.5"
+                stroke="currentColor"
+                stroke-width="1.3"
+              />
+            </svg>
+            <input
+              type="text"
+              class="search-input"
+              id="notesSearchInput"
+              placeholder="Search your notes…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              type="button"
+              class="search-mode-toggle google-mode"
+              id="switchToGoogleSearch"
+              title="Back to Google search"
+            >
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none">
+                <circle
+                  cx="8.5"
+                  cy="8.5"
+                  r="5.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M13.5 13.5L17 17"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              Google
+            </button>
+          </div>
+        </div>
+
+        <div class="top-bar-right">
+          <button class="ctrl-btn" id="themeToggle" title="Toggle theme">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
+              <path
+                d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="10"
+                cy="10"
+                r="3.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- FIX 5: filter bar RIGHT AFTER top-bar, sticky below it -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-toggle-btn" id="filterToggleBtn">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M2 4h12M4 8h8M6 12h4"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+          Filter
+        </button>
+        <!-- All chip + category chips injected by JS, hidden until toggle -->
+      </div>
+
+      <!-- PINNED SECTION -->
+      <section class="pinned-section">
+        <div class="section-label">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M9 2L14 7L10 11L8 9L5 12L4 11L7 8L5 6L9 2Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Pinned <span class="pin-count-badge" id="pinCountBadge">0 / 3</span>
+        </div>
+        <div class="pinned-row" id="pinnedArea">
+          <div class="empty-pin-msg" id="emptyPinMsg">
+            Pin up to 3 notes to keep them here
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN NOTES AREA -->
+      <section class="notes-section">
+        <div class="section-label" id="notesLabel">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <rect
+              x="2"
+              y="2"
+              width="12"
+              height="12"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              d="M5 6h6M5 9h4"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          All Notes
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <!-- FIX 4: categories sticky at bottom -->
+      <section class="categories-section">
+        <div class="section-label">Categories</div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </section>
+    </div>
+    <!-- /#app -->
+
+    <!-- ══════════════════════════════════════════
+     CATEGORY MODAL  (82vw × 86vh)
+══════════════════════════════════════════ -->
+    <div
+      id="noteModal"
+      class="modal-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal-panel" id="modalPanel">
+        <div class="modal-top-bar">
+          <div class="modal-note-icon" id="modalNoteIcon"></div>
+          <h2
+            class="modal-title"
+            id="modalTitle"
+            contenteditable="false"
+            spellcheck="true"
+          ></h2>
+          <button
+            class="icon-action-btn"
+            id="editModalTitle"
+            title="Edit title"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M11 2L14 5L5 14H2V11L11 2Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div style="flex: 1"></div>
+          <button class="color-pill-btn" id="colorCycleBtn">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <circle cx="4.5" cy="9" r="2.8" fill="#f4a7a7" />
+              <circle cx="11.5" cy="9" r="2.8" fill="#a8c8f0" />
+              <circle cx="8" cy="4" r="2.8" fill="#a8d8b9" />
+            </svg>
+            Color
+          </button>
+          <button class="close-x-btn" id="closeModal" title="Close">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M2 2L14 14M14 2L2 14"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="color-swatch-row hidden" id="colorPickerRow"></div>
+        <div class="subnotes-grid" id="subnotesArea"></div>
+        <button class="fab-add" id="addSubnoteBtn">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <path
+              d="M10 4V16M4 10H16"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          New Note
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+     SUB-NOTE POPUP
+══════════════════════════════════════════ -->
+    <div
+      id="subnotePopup"
+      class="popup-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="popup-sticky" id="popupCard">
+        <div class="sticky-tape"></div>
+        <div class="popup-header">
+          <div class="popup-color-dot" id="popupColorDot"></div>
+          <span class="popup-category-label" id="popupCategoryLabel"></span>
+          <div style="flex: 1"></div>
+          <button class="pin-btn" id="pinSubnoteBtn">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 16 16"
+              fill="none"
+              id="pinBtnIcon"
+            >
+              <path
+                d="M9 2L14 7L10 11L8 9L5 12L4 11L7 8L5 6L9 2Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span id="pinBtnLabel">Pin</span>
+          </button>
+          <button class="ctrl-btn sm" id="deleteSubnoteBtn" title="Delete">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M2 4h12M5 4V2h6v2M3 4l1 9h8l1-9"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <button class="ctrl-btn sm" id="closePopup" title="Close">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M2 2L14 14M14 2L2 14"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <textarea
+          class="popup-textarea"
+          id="popupTextarea"
+          placeholder="Write it. Execute it.&#10;&#10;What's your next move?"
+        ></textarea>
+        <!-- FIX 9: 8 color buttons (no inline color picker) -->
+        <div class="popup-colors" id="popupColors"></div>
+        <div class="popup-footer">
+          <span class="popup-shortcut">Ctrl+Enter to save</span>
+          <button class="save-note-btn" id="saveSubnoteBtn">Save ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TOASTS ══ -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

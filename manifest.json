@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Goal Board — Sticky Notes Dashboard",
+  "version": "1.0.0",
+  "description": "A beautiful sticky note goal board that replaces your new tab. Stay focused, organized, and inspired.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "Goal Board"
+  }
+}
