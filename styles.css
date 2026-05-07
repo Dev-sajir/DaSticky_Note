@@ -585,7 +585,7 @@ body::after {
 
 .pinned-card-text {
   font-family: var(--f-hand);
-  font-size: 26px;
+  font-size: 20px;
   line-height: 1.5;
   word-break: break-word;
   white-space: pre-wrap;
@@ -736,7 +736,7 @@ body::after {
 }
 .sub-note-text {
     font-family: var(--f-hand);
-    font-size: 26px;
+    font-size: 20px;
     line-height: 1.5;
     color: black !important;
     white-space: pre-wrap;
@@ -1204,7 +1204,7 @@ body::after {
 }
 .modal-sub-note-text {
   font-family: var(--f-hand);
-  font-size: 14px;
+  font-size: 20px;
   line-height: 1.5;
   color: rgba(0, 0, 0, 0.7);
   white-space: pre-wrap;
