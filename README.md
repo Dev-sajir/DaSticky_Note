@@ -21,7 +21,7 @@ I built this because I often forget my good plans — now I stick them right on 
 1. Download The Zip and Extract it
 2. Open Chrome and go to `chrome://extensions`
 3. Enable **Developer mode** (top right)
-4. Click **Load unpacked** and select the `goal-notes-extension` folder
+4. Click **Load unpacked** and select the `DaSticky_Note-main` folder
 5. Open a new tab to see DaSticky Note
 
 Note: I can publish it in Google Chrome Extension Store. But i don't think its necessary. If you need support for installation you mail me at < devsajie@gmail.com >
